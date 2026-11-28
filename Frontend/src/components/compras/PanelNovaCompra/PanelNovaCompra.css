@@ -125,7 +125,7 @@
     display: flex;
 }
 
-.nova-compra__painel button {
+.nova-compra__painel button:where(:not(.botao-editar)) {
     border: 0;
     border-radius: var(--compra-cantos);
     color: inherit;
@@ -133,7 +133,7 @@
     cursor: pointer;
 }
 
-.nova-compra__item-acoes button,
+.nova-compra__item-excluir,
 .nova-compra__novo-item,
 .nova-compra__editar-estabelecimento {
     padding: 0;
@@ -148,17 +148,23 @@
     text-decoration: underline;
 }
 
-.nova-compra__item-acoes button {
+.nova-compra__item-excluir {
     display: grid;
-    width: 44px;
+    width: 42px;
     height: 44px;
     place-items: center;
 }
 
-.nova-compra__item-acoes button img {
-    width: 40px;
-    height: 40px;
+.nova-compra__item-excluir img {
+    width: 33px;
+    height: 33px;
     object-fit: contain;
+}
+
+@media (max-width: 380px) {
+    .nova-compra__item-excluir {
+        width: 35px;
+    }
 }
 
 .nova-compra__novo-item {
@@ -194,7 +200,7 @@
     color: #fff;
 }
 
-.nova-compra__painel button:not(:disabled):hover {
+.nova-compra__painel button:not(:disabled):where(:not(.botao-editar)):hover {
     filter: brightness(.94);
 }
 

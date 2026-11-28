@@ -36,7 +36,7 @@
 
 .estoque-produto-botao-acao {
     display: grid;
-    width: 44px;
+    width: 42px;
     height: 44px;
     padding: 0;
     place-items: center;
@@ -51,11 +51,16 @@
     outline-offset: -2px;
 }
 
-.estoque-produto-icone-editar,
 .estoque-produto-icone-excluir {
-    width: 30px;
-    height: 30px;
+    width: 33px;
+    height: 33px;
     object-fit: contain;
+}
+
+@media (max-width: 380px) {
+    .estoque-produto-botao-acao {
+        width: 35px;
+    }
 }
 
 @media (max-width: 360px) {

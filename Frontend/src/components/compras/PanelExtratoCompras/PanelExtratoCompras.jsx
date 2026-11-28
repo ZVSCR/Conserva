@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../../../services/api';
 import EditarCompra from "../EditarCompra/EditarCompra";
 import iconeBusca from "../../../assets/IconsEstoque/lupa.png";
-import iconeEditar from "../../../assets/IconsEstoque/editar.png";
+import BotaoEditar from "../../shared/BotaoEditar/BotaoEditar";
 import iconeExcluir from "../../../assets/Ingredientes/delete-item-icon.svg";
 
 
@@ -139,12 +139,13 @@ function ExtratoCompras() {
                 </div>
     
                 <div className="compra-actions">
-                  <button type="button" className="compra-action" onClick={(event) => {
-                    botaoEditarRef.current = event.currentTarget;
-                    setCompraEditandoId(compra.id);
-                  }} aria-label={`Editar compra de ${compra.estabelecimento}`}>
-                    <img src={iconeEditar} alt="" />
-                  </button>
+                  <BotaoEditar
+                    rotulo={`Editar compra de ${compra.estabelecimento}`}
+                    onClick={(event) => {
+                      botaoEditarRef.current = event.currentTarget;
+                      setCompraEditandoId(compra.id);
+                    }}
+                  />
                   <button type="button" className="compra-action" onClick={() => handleExcluir(compra.id)} aria-label={`Excluir compra de ${compra.estabelecimento}`}>
                     <img src={iconeExcluir} alt="" />
                   </button>
