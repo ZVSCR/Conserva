@@ -12,7 +12,7 @@
 }
 
 .estoque {
-    min-height: 127px;
+    min-height: 107.95px;
     padding: 12px clamp(12px, 4.7vw, 20px);
     gap: 12px;
     background: #fff3fd;
@@ -43,7 +43,8 @@
 
 @media (max-width: 360px) {
     .estoque {
-        min-height: 104px;
+        min-height: 88.4px;
+        padding-block: 8px;
         gap: 8px;
     }
 
