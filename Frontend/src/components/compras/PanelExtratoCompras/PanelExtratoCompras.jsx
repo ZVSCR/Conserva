@@ -3,7 +3,7 @@ import "./PanelExtratoCompras.css";
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../../../services/api';
 import EditarCompra from "../EditarCompra/EditarCompra";
-import iconeBusca from "../../../assets/IconsEstoque/lupa.png";
+import BarraPesquisa from "../../shared/BarraPesquisa/BarraPesquisa";
 import iconeEditar from "../../../assets/IconsEstoque/editar.png";
 import iconeExcluir from "../../../assets/Ingredientes/delete-item-icon.svg";
 
@@ -110,16 +110,12 @@ function ExtratoCompras() {
         <strong>R$ {gastoTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
       </div>
 
-      <div className="extrato-busca">
-        <img src={iconeBusca} alt="" />
-        <input
-          type="search"
-          aria-label="Pesquisar compras por estabelecimento ou data"
-          placeholder="Pesquisar..."
+      <BarraPesquisa
+          className="extrato-busca"
+          rotulo="Pesquisar compras por estabelecimento ou data"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-        />
-      </div>
+      />
 
       <div className="compras-list">
         {loading ? (

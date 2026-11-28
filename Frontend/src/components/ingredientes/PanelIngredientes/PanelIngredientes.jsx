@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./PanelIngredientes.css";
 import { apiFetch } from "../../../services/api"; // Ajuste o caminho relativo conforme a pasta onde PanelIngredientes está
-import iconeBusca from "../../../assets/IconsEstoque/lupa.png";
+import BarraPesquisa from "../../shared/BarraPesquisa/BarraPesquisa";
 import iconeEditar from "../../../assets/IconsEstoque/editar.png";
 import iconeExcluir from "../../../assets/Ingredientes/delete-item-icon.svg";
 import iconeAdicionar from "../../../assets/Ingredientes/add-icon.svg";
@@ -187,16 +187,11 @@ function PanelIngredientes() {
         <div className="ingredientes-container">
             <h2 className="ingredientes-titulo">Ingredientes</h2>
 
-            <label className="ingredientes-busca">
-                <img src={iconeBusca} alt="" />
-                <input
-                    type="text"
-                    placeholder="Pesquisar..."
-                    aria-label="Pesquisar ingredientes"
-                    value={filtro}
-                    onChange={(e) => setFiltro(e.target.value)}
-                />
-            </label>
+            <BarraPesquisa
+                rotulo="Pesquisar ingredientes"
+                value={filtro}
+                onChange={(e) => setFiltro(e.target.value)}
+            />
 
             {errorMsg && <p className="ingredientes-erro" role="alert">{errorMsg}</p>}
 

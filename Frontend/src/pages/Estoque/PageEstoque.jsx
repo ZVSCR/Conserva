@@ -7,7 +7,7 @@ import BottomNav from '../../components/shared/BottomNav/BottomNav';
 import EstoqueProduto from '../../components/estoque/ProdutoEstoque/ProdutoEstoque';
 import EditarProdutoEstoque from '../../components/estoque/EditarProdutoEstoque/EditarProdutoEstoque';
 import ExcluirProdutoEstoque from '../../components/estoque/ExcluirProdutoEstoque/ExcluirProdutoEstoque';
-import IconBusca from '../../assets/IconsEstoque/lupa.png';
+import BarraPesquisa from '../../components/shared/BarraPesquisa/BarraPesquisa';
 // import EstoqueAdicionarProduto from '../../components/estoque/AdicionarProdutoEstoque/AdicionarProdutoEstoque';
 
 function normalizarBusca(texto) {
@@ -155,16 +155,12 @@ function PageEstoque(){
 
                 {estoqueCarregado && (!estoqueVazio || filtroEstoque === 'proximos') && (
                     <div className="estoque-controles">
-                        <div className="estoque-busca">
-                            <img src={IconBusca} alt="" />
-                            <input
-                                type="search"
-                                aria-label="Pesquisar produtos por nome"
-                                placeholder="Pesquisar..."
-                                value={busca}
-                                onChange={(event) => setBusca(event.target.value)}
-                            />
-                        </div>
+                        <BarraPesquisa
+                            className="estoque-busca"
+                            rotulo="Pesquisar produtos por nome"
+                            value={busca}
+                            onChange={(event) => setBusca(event.target.value)}
+                        />
                         <div className="estoque-filtro-container">
                             <button
                                 type="button"

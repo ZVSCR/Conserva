@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useBlocker, useNavigate } from "react-router-dom";
 import { apiFetch } from '../../../services/api';
 import IconScanner from '../../../assets/IconsEstoque/scanner.png';
-import IconBusca from '../../../assets/IconsEstoque/lupa.png';
+import BarraPesquisa from '../../shared/BarraPesquisa/BarraPesquisa';
 import IconEditar from '../../../assets/IconsEstoque/edit_item_icon_1.svg';
 import IconExcluir from '../../../assets/IconsEstoque/delete_item_icon_1.svg';
 import IconNovoItem from '../../../assets/IconsEstoque/add_item_icon.svg';
@@ -262,16 +262,11 @@ function PanelNovaCompra() {
                 </div>
             </div>
 
-            <div className="nova-compra__busca">
-                <img src={IconBusca} alt="" />
-                <input
-                    type="search"
-                    aria-label="Pesquisar itens da compra"
-                    placeholder="Pesquisar..."
-                    value={filtro}
-                    onChange={(e) => setFiltro(e.target.value)}
-                />
-            </div>
+            <BarraPesquisa
+                rotulo="Pesquisar itens da compra"
+                value={filtro}
+                onChange={(e) => setFiltro(e.target.value)}
+            />
 
             {errorMsg && <p className="nova-compra__erro" role="alert">{errorMsg}</p>}
 

@@ -43,36 +43,9 @@
 }
 
 .extrato-busca {
-  display: flex;
-  height: 34px;
-  flex: 0 0 34px;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
   margin-bottom: 10px;
-  padding: 0 10px;
-  border-radius: 9px;
-  background: #d9d9d9;
-  box-shadow: 0 2px 3px rgb(0 0 0 / 15%);
 }
 
-.extrato-busca img {
-  width: 15px;
-  height: 15px;
-  object-fit: contain;
-}
-
-.extrato-busca input {
-  width: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: #333;
-  font: inherit;
-  font-size: 13px;
-}
-
-.extrato-busca:focus-within,
 .compra-action:focus-visible,
 .extrato-btn:focus-visible {
   outline: 2px solid #47aa4e;

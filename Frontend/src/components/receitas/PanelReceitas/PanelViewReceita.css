@@ -54,32 +54,7 @@
 }
 
 .receita-busca {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     margin: 0 18px 8px;
-    padding: 0 11px;
-    border-radius: 10px;
-    background: #ddd;
-    box-shadow: 0 2px 3px rgb(0 0 0 / 18%);
-}
-
-.receita-busca img { width: 16px; height: 16px; object-fit: contain; }
-.receita-busca input {
-    width: 100%;
-    min-width: 0;
-    min-height: 36px;
-    padding: 6px 0;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: #171717;
-    font: 14px 'Poppins', sans-serif;
-}
-.receita-busca input::placeholder { color: #666; }
-.receita-busca:focus-within {
-    outline: 2px solid #267632;
-    outline-offset: 2px;
 }
 
 .receitas-list {
