@@ -208,7 +208,7 @@ function PageEstoque(){
                     </div>
                 )}
 
-                <div className="estoque-lista">
+                <div className="estoque-lista lista-rolavel" role="region" aria-label="Produtos do estoque" tabIndex={0}>
                     {carregando && <p className="estoque-status">Carregando estoque...</p>}
                     {erroEstoque && <p className="estoque-status estoque-status-erro" role="alert">{erroEstoque}</p>}
 

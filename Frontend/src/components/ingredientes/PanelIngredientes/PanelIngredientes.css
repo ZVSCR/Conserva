@@ -46,7 +46,6 @@
   flex-direction: column;
   gap: 10px;
   max-height: 380px;
-  overflow-y: auto;
 }
 
 .ingredientes-vazio {

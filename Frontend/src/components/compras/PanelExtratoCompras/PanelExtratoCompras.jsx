@@ -117,7 +117,7 @@ function ExtratoCompras() {
           onChange={(e) => setBusca(e.target.value)}
       />
 
-      <div className="compras-list">
+      <div className="compras-list lista-rolavel" role="region" aria-label="Lista de compras" tabIndex={0}>
         {loading ? (
           <p className="extrato-status">Carregando extrato...</p>
         ) : comprasFiltradas.length > 0 ? (

@@ -272,7 +272,7 @@ function PanelNovaCompra() {
 
             <form className="nova-compra__form" onSubmit={handleSubmit}>
                 {itensFiltrados.length > 0 ? (
-                    <ul className="nova-compra__lista" aria-label="Itens comprados">
+                    <ul className="nova-compra__lista lista-rolavel" aria-label="Itens comprados" tabIndex={0}>
                         {itensFiltrados.map((item) => (
                             <li key={item.idLocal} className="nova-compra__item">
                                 <div className="nova-compra__item-descricao">

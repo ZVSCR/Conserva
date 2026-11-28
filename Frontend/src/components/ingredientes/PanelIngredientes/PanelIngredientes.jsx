@@ -195,7 +195,7 @@ function PanelIngredientes() {
 
             {errorMsg && <p className="ingredientes-erro" role="alert">{errorMsg}</p>}
 
-            <div className="ingredientes-lista">
+            <div className="ingredientes-lista lista-rolavel" role="region" aria-label="Lista de ingredientes" tabIndex={0}>
                 {loading ? (
                     <p className="ingredientes-vazio">Carregando ingredientes...</p>
                 ) : ingredientesFiltrados.length > 0 ? (

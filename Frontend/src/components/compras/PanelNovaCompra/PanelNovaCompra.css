@@ -46,8 +46,9 @@
 .nova-compra__lista {
     display: grid;
     gap: 12px;
-    margin: 0;
-    padding: 0;
+    max-height: min(380px, 45svh);
+    margin: 0 -4px;
+    padding: 4px;
     list-style: none;
 }
 

@@ -254,7 +254,7 @@ function PanelViewReceita() {
                 </button>
             )}
 
-            <div className="receitas-list">
+            <div className="receitas-list lista-rolavel" role="region" aria-label="Lista de receitas" tabIndex={0}>
                 {loading ? (
                     <p className="receita-status" role="status">Carregando receitas...</p>
                 ) : receitasFiltradas.length > 0 ? (
