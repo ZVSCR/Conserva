@@ -216,7 +216,7 @@
   min-height: 60px;
   padding: 12px 24px;
   border-radius: 10px;
-  background: #47aa4e;
+  background: var(--botao-verde);
   color: #fff;
   font-size: 16px;
   font-weight: 700;

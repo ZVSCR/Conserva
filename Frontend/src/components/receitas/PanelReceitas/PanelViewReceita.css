@@ -38,7 +38,7 @@
     padding: 8px 22px;
     border: 0;
     border-radius: 8px;
-    background: #47aa4e;
+    background: var(--botao-verde);
     box-shadow: 0 2px 4px rgb(0 0 0 / 18%);
     color: #fff;
     font: 600 14px 'Poppins', sans-serif;

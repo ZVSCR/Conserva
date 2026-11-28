@@ -196,7 +196,7 @@
 }
 
 .nova-compra__painel .nova-compra__botao--principal {
-    background: var(--compra-verde);
+    background: var(--botao-verde);
     color: #fff;
 }
 

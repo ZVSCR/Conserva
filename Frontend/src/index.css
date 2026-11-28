@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 :root {
+  --botao-verde: #47aa4e;
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;

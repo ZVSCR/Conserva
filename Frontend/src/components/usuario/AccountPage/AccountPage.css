@@ -195,7 +195,7 @@
 }
 
 .account-page--interior {
-    --account-green: #449f4a;
+    --account-green: var(--botao-verde);
 }
 
 .account-page--interior .account-page__header {

@@ -46,7 +46,7 @@
 .digitalizar-cupom .digitalizar-cupom-adicionar {
     min-height: 44px;
     padding: 8px 12px;
-    background: var(--compra-verde);
+    background: var(--botao-verde);
     color: #fff;
     font-weight: 600;
 }
@@ -115,7 +115,7 @@
 }
 
 .digitalizar-cupom-digitalizar {
-  background: #218c3b;
+  background: var(--botao-verde);
   color: #fff;
 }
 
