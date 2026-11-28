@@ -6,7 +6,7 @@ import ModalAdicionarReceita from "../ModalAdicionarReceita/ModalAdicionarReceit
 import ModalEditarReceita from "../ModalEditarReceita/ModalEditarReceita";
 import ExcluirProdutoEstoque from "../../estoque/ExcluirProdutoEstoque/ExcluirProdutoEstoque";
 import EllipsisMenuReceita from "../EllipsisMenuReceita/EllipsisMenuReceita";
-import IconBusca from '../../../assets/IconsEstoque/lupa.png';
+import BarraPesquisa from '../../shared/BarraPesquisa/BarraPesquisa';
 import IconReceita from '../../../assets/IconsEstoque/livro-de-receitas.png';
 
 function textoDias(dias) {
@@ -236,16 +236,12 @@ function PanelViewReceita() {
                 </button>
             </div>
 
-            <div className="receita-busca">
-                <img src={IconBusca} alt="" />
-                <input
-                    type="search"
-                    aria-label="Pesquisar receitas por nome ou descrição"
-                    placeholder="Pesquisar..."
-                    value={busca}
-                    onChange={(e) => setBusca(e.target.value)}
-                />
-            </div>
+            <BarraPesquisa
+                className="receita-busca"
+                rotulo="Pesquisar receitas por nome ou descrição"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+            />
 
             {totalSugestoes > 0 && (
                 <button
@@ -258,7 +254,7 @@ function PanelViewReceita() {
                 </button>
             )}
 
-            <div className="receitas-list">
+            <div className="receitas-list lista-rolavel" role="region" aria-label="Lista de receitas" tabIndex={0}>
                 {loading ? (
                     <p className="receita-status" role="status">Carregando receitas...</p>
                 ) : receitasFiltradas.length > 0 ? (

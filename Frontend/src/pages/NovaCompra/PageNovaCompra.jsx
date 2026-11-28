@@ -7,7 +7,7 @@ import "./NovaCompra.css";
 function NovaCompra() {
     return (
         <div className="compra-pagina nova-compra">
-            <AppHeader voltarPara="/estoque" rotuloVoltar="Voltar para o estoque" />
+            <AppHeader variante="estoque" />
             <PanelNovaCompra />
             <BottomNav padronizada />
         </div>

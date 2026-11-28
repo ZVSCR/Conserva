@@ -1,0 +1,46 @@
+.barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 38px;
+    box-sizing: border-box;
+    padding-inline: 10px;
+    border-radius: 10px;
+    background: #e1e1e1;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 22%);
+    color-scheme: light;
+}
+
+.barra img {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.campo {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #171317;
+    font: 0.875rem/1.45 Poppins, system-ui, sans-serif;
+}
+
+.campo::placeholder {
+    color: #55545a;
+}
+
+.barra:focus-within {
+    outline: 2px solid #256331;
+    outline-offset: 2px;
+}
+
+.barra .campo:focus {
+    outline: none;
+}

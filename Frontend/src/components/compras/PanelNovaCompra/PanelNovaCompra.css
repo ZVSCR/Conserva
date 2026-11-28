@@ -36,40 +36,6 @@
     text-align: right;
 }
 
-.nova-compra__busca {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 38px;
-    padding-inline: 10px;
-    border-radius: var(--compra-cantos);
-    background: #e1e1e1;
-    box-shadow: var(--compra-sombra);
-}
-
-.nova-compra__busca img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-.nova-compra__busca input {
-    flex: 1;
-    min-width: 0;
-    min-height: 38px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 0.875rem;
-}
-
-.nova-compra__busca input::placeholder {
-    color: var(--compra-secundario);
-}
-
 .nova-compra__form {
     display: flex;
     flex: 1;
@@ -80,8 +46,9 @@
 .nova-compra__lista {
     display: grid;
     gap: 12px;
-    margin: 0;
-    padding: 0;
+    max-height: min(380px, 45svh);
+    margin: 0 -4px;
+    padding: 4px;
     list-style: none;
 }
 
