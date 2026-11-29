@@ -63,9 +63,14 @@
     padding: 0;
 }
 
-.padronizada .item img:not(.iconeEstoque) {
+.padronizada .item img {
     width: auto;
     height: auto;
+}
+
+.padronizada .item .iconeEstoque {
+    height: 44.1px;
+    opacity: 0.8;
 }
 
 .addAnimating {

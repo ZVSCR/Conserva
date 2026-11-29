@@ -47,7 +47,7 @@
     padding: 10px 20px;
     border: none;
     border-radius: 6px;
-    background-color: #47AA4E; /* verde da marca */
+    background-color: var(--botao-verde);
     color: #ffffff;
     cursor: pointer;
 }

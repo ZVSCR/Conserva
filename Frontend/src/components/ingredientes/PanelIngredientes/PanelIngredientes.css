@@ -87,7 +87,7 @@
   gap: 4px;
 }
 
-.ingredientes-container button {
+.ingredientes-container button:where(:not(.botao-editar)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -103,24 +103,22 @@
   opacity: 0.65;
 }
 
-.ingredientes-container .ingredientes-btn-editar,
 .ingredientes-container .ingredientes-btn-excluir {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
+  width: 42px;
+  height: 44px;
+  flex: 0 0 auto;
   padding: 0;
   border-radius: 8px;
   background: transparent;
 }
 
-.ingredientes-container .ingredientes-btn-editar img,
 .ingredientes-container .ingredientes-btn-excluir img {
   display: block;
-  width: 52px;
-  height: 52px;
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
 }
 
-.ingredientes-container .ingredientes-btn-editar:hover,
 .ingredientes-container .ingredientes-btn-excluir:hover {
   filter: brightness(0.94);
 }
@@ -166,7 +164,7 @@
   min-height: 60px;
   padding: 12px 24px;
   border-radius: 10px;
-  background: #47aa4e;
+  background: var(--botao-verde);
   color: #fff;
   font-size: 16px;
   font-weight: 700;
@@ -284,13 +282,8 @@
     padding-left: 12px;
   }
 
-  .ingredientes-container .ingredientes-btn-editar,
-  .ingredientes-container .ingredientes-btn-excluir,
-  .ingredientes-container .ingredientes-btn-editar img,
-  .ingredientes-container .ingredientes-btn-excluir img {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
+  .ingredientes-container .ingredientes-btn-excluir {
+    width: 35px;
   }
 
   .ingredientes-add-row {

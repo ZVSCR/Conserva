@@ -155,7 +155,7 @@
 }
 
 .extrato-btn-concluir {
-  background: #40aa4c;
+  background: var(--botao-verde);
   color: #fff;
 }
 

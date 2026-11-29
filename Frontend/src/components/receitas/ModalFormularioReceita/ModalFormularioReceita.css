@@ -4,7 +4,6 @@
     --receita-secundario: #55545a;
     --receita-campo: #f8f7f8;
     --receita-borda: #d8d4d8;
-    --receita-verde: #39833f;
     --receita-verde-hover: #2d6b33;
     --receita-foco: #256331;
     --receita-cantos: 10px;
@@ -131,7 +130,7 @@
 
 .receita-formulario .receita-formulario-primario {
     border-color: transparent;
-    background: var(--receita-verde);
+    background: var(--botao-verde);
     color: #fff;
 }
 

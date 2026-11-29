@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./PanelIngredientes.css";
 import { apiFetch } from "../../../services/api"; // Ajuste o caminho relativo conforme a pasta onde PanelIngredientes está
 import BarraPesquisa from "../../shared/BarraPesquisa/BarraPesquisa";
-import iconeEditar from "../../../assets/IconsEstoque/editar.png";
+import BotaoEditar from "../../shared/BotaoEditar/BotaoEditar";
 import iconeExcluir from "../../../assets/Ingredientes/delete-item-icon.svg";
 import iconeAdicionar from "../../../assets/Ingredientes/add-icon.svg";
 
@@ -203,14 +203,10 @@ function PanelIngredientes() {
                         <div key={ingrediente.id} className="ingredientes-card">
                             <h3 className="ingredientes-nome">{ingrediente.nome}</h3>
                             <div className="ingredientes-acoes">
-                                <button
-                                    type="button"
-                                    className="ingredientes-btn-editar"
-                                    aria-label={`Editar ${ingrediente.nome}`}
+                                <BotaoEditar
+                                    rotulo={`Editar ${ingrediente.nome}`}
                                     onClick={() => abrirModalEdicao(ingrediente)}
-                                >
-                                    <img src={iconeEditar} alt="" />
-                                </button>
+                                />
                                 <button
                                     type="button"
                                     className="ingredientes-btn-excluir"

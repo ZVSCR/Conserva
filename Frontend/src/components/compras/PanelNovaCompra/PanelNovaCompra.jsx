@@ -3,8 +3,8 @@ import { useBlocker, useNavigate } from "react-router-dom";
 import { apiFetch } from '../../../services/api';
 import IconScanner from '../../../assets/IconsEstoque/scanner.png';
 import BarraPesquisa from '../../shared/BarraPesquisa/BarraPesquisa';
-import IconEditar from '../../../assets/IconsEstoque/edit_item_icon_1.svg';
-import IconExcluir from '../../../assets/IconsEstoque/delete_item_icon_1.svg';
+import BotaoEditar from '../../shared/BotaoEditar/BotaoEditar';
+import IconExcluir from '../../../assets/Ingredientes/delete-item-icon.svg';
 import IconNovoItem from '../../../assets/IconsEstoque/add_item_icon.svg';
 import "./PanelNovaCompra.css";
 
@@ -289,16 +289,14 @@ function PanelNovaCompra() {
                                     )}
                                 </div>
                                 <div className="nova-compra__item-acoes">
-                                    <button
-                                        type="button"
-                                        aria-label={`Editar ${item.nome_item}`}
+                                    <BotaoEditar
+                                        rotulo={`Editar ${item.nome_item}`}
                                         onClick={() => abrirModalEdicaoItem(item)}
                                         disabled={loading || compraRegistrada}
-                                    >
-                                        <img src={IconEditar} alt="" />
-                                    </button>
+                                    />
                                     <button
                                         type="button"
+                                        className="nova-compra__item-excluir"
                                         aria-label={`Excluir ${item.nome_item}`}
                                         onClick={() => setItens((atuais) => atuais.filter((atual) => atual.idLocal !== item.idLocal))}
                                         disabled={loading || compraRegistrada}
