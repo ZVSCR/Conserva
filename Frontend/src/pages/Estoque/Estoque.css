@@ -1,12 +1,19 @@
 /* Página de estoque*/
 .estoque-pagina {
     background-color: #ffffff;
-    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 420px;
     position: relative;
 }
 
 .estoque-conteudo {
     --estoque-margem-lateral: 18px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
     width: min(100%, 560px);
     margin-inline: auto;
     padding-block: 24px 12px;
@@ -32,47 +39,8 @@
     margin: 0 var(--estoque-margem-lateral) var(--estoque-espaco-ate-lista);
 }
 
-.estoque-busca {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.estoque-controles > .estoque-busca {
     flex: 1;
-    min-width: 0;
-    padding-inline: 12px;
-    border-radius: 12px;
-    background: #ddd;
-    box-shadow: 0 2px 3px rgb(0 0 0 / 18%);
-}
-
-.estoque-busca img {
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
-}
-
-.estoque-busca input[type="search"] {
-    flex: 1;
-    min-width: 0;
-    min-height: 36px;
-    padding: 6px 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 0.875rem;
-}
-
-.estoque-busca input::placeholder {
-    color: #555;
-}
-
-.estoque-busca:focus-within {
-    outline: 2px solid #256331;
-    outline-offset: 2px;
-}
-
-.estoque-busca input:focus {
-    outline: none;
 }
 
 .estoque-filtro-container {
@@ -147,6 +115,8 @@
 
 .estoque-lista {
     display: grid;
+    flex: 1;
+    align-content: start;
     gap: 8px;
     padding: 10px var(--estoque-margem-lateral) 12px;
     border-radius: 22px 22px 0 0;

@@ -1,11 +1,11 @@
 import PanelExtratoCompras from "../../components/compras/PanelExtratoCompras/PanelExtratoCompras";
-import BackHeader from "../../components/shared/BackHeader/BackHeader";
+import AppHeader from "../../components/shared/AppHeader/AppHeader";
 import BottomNav from "../../components/shared/BottomNav/BottomNav";
 
 function ExtratoCompras(){
     return(
         <div className="extrato-page">
-            <BackHeader />
+            <AppHeader variante="estoque" />
             <PanelExtratoCompras/>
             <BottomNav padronizada />
         </div>

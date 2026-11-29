@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useBlocker, useNavigate } from "react-router-dom";
 import { apiFetch } from '../../../services/api';
 import IconScanner from '../../../assets/IconsEstoque/scanner.png';
-import IconBusca from '../../../assets/IconsEstoque/lupa.png';
+import BarraPesquisa from '../../shared/BarraPesquisa/BarraPesquisa';
 import BotaoEditar from '../../shared/BotaoEditar/BotaoEditar';
 import IconExcluir from '../../../assets/Ingredientes/delete-item-icon.svg';
 import IconNovoItem from '../../../assets/IconsEstoque/add_item_icon.svg';
@@ -262,22 +262,17 @@ function PanelNovaCompra() {
                 </div>
             </div>
 
-            <div className="nova-compra__busca">
-                <img src={IconBusca} alt="" />
-                <input
-                    type="search"
-                    aria-label="Pesquisar itens da compra"
-                    placeholder="Pesquisar..."
-                    value={filtro}
-                    onChange={(e) => setFiltro(e.target.value)}
-                />
-            </div>
+            <BarraPesquisa
+                rotulo="Pesquisar itens da compra"
+                value={filtro}
+                onChange={(e) => setFiltro(e.target.value)}
+            />
 
             {errorMsg && <p className="nova-compra__erro" role="alert">{errorMsg}</p>}
 
             <form className="nova-compra__form" onSubmit={handleSubmit}>
                 {itensFiltrados.length > 0 ? (
-                    <ul className="nova-compra__lista" aria-label="Itens comprados">
+                    <ul className="nova-compra__lista lista-rolavel" aria-label="Itens comprados" tabIndex={0}>
                         {itensFiltrados.map((item) => (
                             <li key={item.idLocal} className="nova-compra__item">
                                 <div className="nova-compra__item-descricao">
