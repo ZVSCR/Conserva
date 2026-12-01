@@ -29,9 +29,10 @@ test('atualização guarda limite, integralidade e pertencimento no mesmo comand
 
 describe.each([
     ['buscarEstoque', 'estoque.usuario_id = ?', ['JOIN item', 'item.quantidade AS quantidade_original', 'estoque.gasto']],
-    ['buscarItensEstoquePorUsuario', 'e.usuario_id = ?', ['ORDER BY i.nome_item', '(e.quantidade_disponivel * i.valor_unitario) AS valor_total_item']],
+    ['buscarItensEstoquePorUsuario', 'e.usuario_id = ?', ['ORDER BY i.nome_item',
+        'e.quantidade_disponivel * ROUND(i.quantidade * i.valor_unitario, 2) / i.quantidade']],
     ['buscarConsumo', 'estoque.usuario_id = ?', ['estoque.quantidade_disponivel < item.quantidade',
-        '(item.quantidade - estoque.quantidade_disponivel) * item.valor_unitario AS valor_gasto']]
+        'ROUND(item.quantidade * item.valor_unitario, 2) / item.quantidade']]
 ])('%s', (funcao, filtro, trechos) => {
     test.each([[[]], [[{ item_id: 12 }]]])('retorna as linhas do banco: %p', async linhas => {
         sql.mockResolvedValue(linhas);
@@ -52,7 +53,7 @@ describe('buscarValorEstoquePorUsuario', () => {
         await expect(repo.buscarValorEstoquePorUsuario(7)).resolves.toEqual(usuario);
         const [partes, ...valores] = sql.mock.calls[0];
         const consulta = partes.join('?');
-        expect(consulta).toContain('COALESCE(SUM(e.quantidade_disponivel * i.valor_unitario), 0)');
+        expect(consulta).toContain('ROUND(i.quantidade * i.valor_unitario, 2)');
         expect(consulta).toContain('LEFT JOIN estoque');
         expect(consulta).toContain('WHERE u.id = ?');
         expect(consulta).toContain('GROUP BY u.id, u.username');

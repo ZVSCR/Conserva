@@ -37,9 +37,34 @@ test.each([
     expect(repo[metodo].mock.calls[0][0].itens[0]).not.toHaveProperty('preco_total_item');
 });
 
+test('POST /api/compras conserva total quando o unitário em gramas exige precisão adicional', async () => {
+    const response = await request(app).post('/api/compras').send({
+        estabelecimento: 'Mercado',
+        itens: [{
+            nome_item: 'Pastilha',
+            quantidade: 14.5,
+            unidade_de_medida: 'g',
+            preco_total_item: 3.09
+        }]
+    });
+
+    expect(response.status).toBe(201);
+    expect(repo.createCompraRepo).toHaveBeenCalledWith(expect.objectContaining({
+        valor_total: 3.09,
+        itens: [expect.objectContaining({ valor_unitario: 0.2131034483 })]
+    }));
+});
+
 test.each(['/api/compras', '/api/compras/42/items', '/api/items'])(
     '%s rejeita total não representável antes da persistência', async url => {
-        const impossivel = { ...item, preco_total_item: 10 };
+        const impossivel = {
+            ...item,
+            quantidade: 0.5,
+            unidade_de_medida: 'kg',
+            tipo_medida: 'variavel',
+            preco_total_item: 10,
+            numero_embalagens: 3
+        };
         const body = url === '/api/compras' ? { estabelecimento: 'Mercado', itens: [impossivel] }
             : url === '/api/items' ? { ...impossivel, compra_id: 42 } : { itens: [impossivel] };
         const response = await request(app).post(url).send(body);
@@ -83,4 +108,22 @@ test('edição coletiva mantém o preço antigo só no seletor e recebe um novo 
         expect.objectContaining({ valor_unitario: 20 }), expect.objectContaining({ preco_total_item: 18 }));
     expect((await request(app).patch('/api/compras/42/items')
         .send({ itemBusca, novosValores: { valor_unitario: 18 } })).status).toBe(400);
+});
+
+test('edição coletiva aceita preço original com precisão ampliada no seletor', async () => {
+    const itemBusca = {
+        nome_item: 'Pastilha',
+        quantidade: 14.5,
+        unidade_de_medida: 'g',
+        valor_unitario: 0.2131034483
+    };
+    const response = await request(app).patch('/api/compras/42/items')
+        .send({ itemBusca, novosValores: { nome_item: 'Pastilha' } });
+
+    expect(response.status).toBe(200);
+    expect(repo.atualizarInstanciasPorCompraId).toHaveBeenCalledWith(
+        7, 42,
+        expect.objectContaining({ valor_unitario: 0.2131034483 }),
+        expect.objectContaining({ nome_item: 'Pastilha' })
+    );
 });

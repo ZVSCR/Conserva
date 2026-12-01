@@ -33,7 +33,7 @@ CREATE TABLE item (
     quantidade NUMERIC(9, 2) NOT NULL,
     unidade_de_medida VARCHAR(20) NOT NULL,
     tipo_medida VARCHAR(10) NOT NULL,
-    valor_unitario NUMERIC(9, 2) NOT NULL,
+    valor_unitario NUMERIC(19, 10) NOT NULL,
     validade_estimada DATE,
     ingrediente_id integer references ingrediente(id), --adicionado o id de ingrediente
     CONSTRAINT item_quantidade_positiva CHECK (quantidade > 0),

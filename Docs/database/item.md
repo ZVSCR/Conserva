@@ -2,7 +2,7 @@
 
 **Papel:** representa um produto comprado e seu lote. Fonte: [`merge.sql`](../../Database/Create/merge.sql).
 
-**Campos:** `id`, `compra_id`, `nome_item` (até 100), `quantidade NUMERIC(9,2)` positiva, `unidade_de_medida` (até 20), `tipo_medida` (`unitaria` ou `variavel`), `valor_unitario NUMERIC(9,2)`, `validade_estimada` opcional e `ingrediente_id` opcional. Para unidade `un`, a quantidade deve ser inteira; medidas variáveis aceitam `kg`, `g`, `L` e `mL`.
+**Campos:** `id`, `compra_id`, `nome_item` (até 100), `quantidade NUMERIC(9,2)` positiva, `unidade_de_medida` (até 20), `tipo_medida` (`unitaria` ou `variavel`), `valor_unitario NUMERIC(19,10)`, `validade_estimada` opcional e `ingrediente_id` opcional. Para unidade `un`, a quantidade deve ser inteira; medidas variáveis aceitam `kg`, `g`, `L` e `mL`.
 
 **Relações:** pertence a `compra`; pode referenciar `ingrediente`; cada item pode ter no máximo um registro de `estoque` por causa de `estoque.item_id UNIQUE`.
 

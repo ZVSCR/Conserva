@@ -138,6 +138,22 @@ describe('createCompraService', () => {
         expect(dados.valor_total).toBe(0.3);
     });
 
+    test('salva total de 14,5 g mesmo quando o preço unitário precisa de mais de duas casas', async () => {
+        const payload = createValidPayload();
+        payload.itens = [{
+            nome_item: 'Pastilha',
+            quantidade: 14.5,
+            unidade_de_medida: 'g',
+            preco_total_item: 3.09
+        }];
+
+        await createCompraService(7, payload);
+
+        const [dados] = createCompraRepo.mock.calls[0];
+        expect(dados.itens[0].valor_unitario).toBe(0.2131034483);
+        expect(dados.valor_total).toBe(3.09);
+    });
+
     test('soma os totais de linhas fracionárias sem multiplicá-los novamente', async () => {
         const payload = createValidPayload();
         payload.itens = [

@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { digitalizarCupons } from '../../Frontend/src/services/cupom.js';
+import {
+    limitarQuantidadeDuasCasas,
+    prepararItensParaCompra
+} from '../../Frontend/src/components/compras/PanelDigitalizarCupom/itensCompra.js';
 
 const foto = 'data:image/png;base64,aW1hZ2Vt';
 const fetchOriginal = globalThis.fetch;
@@ -10,7 +14,7 @@ test('converte as fotos em multipart, envia a sessão e preserva a resposta OCR'
         resultados: [{
             texto: 'ARROZ',
             itens: [],
-            itens_alimenticios: [{ nome_padronizado: 'Arroz', quantidade: 1, medida: 'kg', valor_unitario: 5 }]
+            itens_alimenticios: [{ nome_padronizado: 'Arroz', quantidade: 1, medida: 'kg', preco_total_item: 5 }]
         }]
     };
     const resultadoEsperado = { resultados: [...resultado.resultados, ...resultado.resultados] };
@@ -30,6 +34,29 @@ test('converte as fotos em multipart, envia a sessão e preserva a resposta OCR'
     });
     assert.deepEqual(await digitalizarCupons([foto, foto]), resultadoEsperado);
     assert.equal(envios, 2);
+});
+
+test('preserva o total da linha OCR sem multiplicá-lo pela quantidade', () => {
+    const itens = prepararItensParaCompra([{
+        nome_padronizado: 'Farinha',
+        quantidade: '500',
+        medida: 'g',
+        preco_total_item: '5.00'
+    }]);
+
+    assert.deepEqual(itens, [{
+        nome_item: 'Farinha',
+        quantidade: 500,
+        unidade_de_medida: 'g',
+        preco_total_item: 5
+    }]);
+});
+
+test('mantém no máximo duas casas decimais na quantidade', () => {
+    assert.equal(limitarQuantidadeDuasCasas('1.234'), '1.23');
+    assert.equal(limitarQuantidadeDuasCasas('0.50'), '0.50');
+    assert.equal(limitarQuantidadeDuasCasas('500'), '500');
+    assert.equal(limitarQuantidadeDuasCasas(''), '');
 });
 
 test('propaga erro da API para permitir uma nova tentativa sem apagar as fotos', async (t) => {

@@ -3,7 +3,7 @@ const { adicionaItensACompraService } = require('../services/compraService');
 const { validateItem } = require('../middleware/compraValidator');
 const { validateDate } = require('../middleware/generalValidator');
 const { quantidadeRepresentavel } = require('../services/granularidadeService');
-const { valorUnitarioRepresentavel, PrecoInvalidoError } = require('../services/precoService');
+const { precoTotalRepresentavel, PrecoInvalidoError } = require('../services/precoService');
 const {
   GranularidadeInvalidaError,
   ItemCompraConflitoError,
@@ -44,7 +44,7 @@ const validateItemPayload = (body) => {
       (typeof body.preco_total_item !== 'number' || !Number.isFinite(body.preco_total_item) || body.preco_total_item < 0)) {
     return { isValid: false, message: 'preco_total_item deve ser um número maior ou igual a zero.' };
   }
-  if (body.preco_total_item !== undefined && !valorUnitarioRepresentavel(body.preco_total_item)) {
+  if (body.preco_total_item !== undefined && !precoTotalRepresentavel(body.preco_total_item)) {
     return { isValid: false, message: 'preco_total_item deve ter até duas casas decimais e caber no campo do banco.' };
   }
   if (body.nome_item !== undefined &&

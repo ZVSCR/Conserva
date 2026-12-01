@@ -11,7 +11,7 @@ const {
     quantidadeRepresentavel,
     tipoMedida
 } = require('../services/granularidadeService');
-const { valorUnitarioRepresentavel } = require('../services/precoService');
+const { precoTotalRepresentavel } = require('../services/precoService');
 
 // Valida integridade da entrada de estabelecimento
 function validateEstabelecimento(estabelecimento) {
@@ -169,7 +169,7 @@ function validateItem(item, index) {
         }
     }));
     if (typeof preco_total_item === 'number' && Number.isFinite(preco_total_item) &&
-        preco_total_item >= 0 && !valorUnitarioRepresentavel(preco_total_item)) {
+        preco_total_item >= 0 && !precoTotalRepresentavel(preco_total_item)) {
         errors.push({
             field: `${fieldPrefix}.preco_total_item`,
             message: `Preço total do item ${index + 1} deve ter até duas casas decimais e caber no campo do banco.`

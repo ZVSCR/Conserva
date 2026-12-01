@@ -587,7 +587,7 @@ describe('PATCH /api/compras/:compraId/items', () => {
 
     test('rejeita preço de busca ou de edição coletiva com precisão incompatível', async () => {
         for (const body of [
-            { itemBusca: { ...itemBusca, valor_unitario: 20.005 }, novosValores: { nome_item: 'Outro' } },
+            { itemBusca: { ...itemBusca, valor_unitario: 20.00000000001 }, novosValores: { nome_item: 'Outro' } },
             { itemBusca, novosValores: { preco_total_item: 18.005 } }
         ]) {
             const response = await request(app).patch(bulkEndpoint).send(body);

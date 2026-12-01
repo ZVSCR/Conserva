@@ -54,11 +54,13 @@ test('converte também ao trocar a unidade, sem multiplicar novamente o total', 
     expect(client.query.mock.calls.find(([query]) => query.includes('UPDATE item'))[1].slice(0, 3)).toEqual([500, 'g', 0.02]);
 });
 
-test('quantidade corrigida que não conserva o total causa rollback antes da escrita', async () => {
+test('quantidade corrigida preserva o total com precisão unitária ampliada', async () => {
     const client = clienteComItem({ quantidade: '2.00', quantidade_disponivel: '2.00', valor_unitario: '5.00', unidade_de_medida: 'un', tipo_medida: 'unitaria' });
-    await expect(atualizarPorCompraId(7, 1, 42, { quantidade: 3 })).rejects.toBeInstanceOf(PrecoInvalidoError);
-    expect(client.query.mock.calls.some(([query]) => query.includes('UPDATE item'))).toBe(false);
-    expect(client.query.mock.calls.at(-1)[0]).toBe('ROLLBACK');
+    await atualizarPorCompraId(7, 1, 42, { quantidade: 3 });
+    const update = client.query.mock.calls.find(([query]) => query.includes('UPDATE item'));
+    expect(update[1][0]).toBe(3);
+    expect(update[1][2]).toBe(3.3333333333);
+    expect(client.query.mock.calls.at(-1)[0]).toBe('COMMIT');
 });
 
 test('o total coletivo cobre todas as embalagens selecionadas', async () => {

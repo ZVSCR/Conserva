@@ -22,6 +22,12 @@ O exemplo produz um lote de três unidades com `valor_unitario = 2`. Na criaçã
 direta por `/api/items`, informe também `compra_id`. As outras duas rotas recebem
 os itens no array `itens`; a criação da compra recebe ainda o estabelecimento.
 
+O fluxo de digitalização de cupom também envia `preco_total_item` como o total
+da linha reconhecida. O valor não deve ser multiplicado novamente pela quantidade;
+o backend divide o total para calcular o preço por unidade de medida. Para itens
+embalados com peso/volume indicado (por exemplo, 2 unidades de 500 g), a quantidade
+enviada representa o conteúdo total (1000 g), não a contagem de embalagens.
+
 Para medidas variáveis, `quantidade` é a medida de cada embalagem e o total cobre
 todo o conjunto de `numero_embalagens` (opcional; padrão 1). Duas embalagens de
 0,5 kg por R$ 20 produzem dois registros com 0,5 kg e preço de R$ 20 por kg.
@@ -57,13 +63,20 @@ e usam transações. A edição não grava um preço calculado com o saldo resta
 ## Precisão e limites
 
 O total deve ser um número não negativo, com até duas casas decimais e no máximo
-R$ 9.999.999,99. O preço unitário também precisa caber em `NUMERIC(9,2)`.
+R$ 9.999.999,99. O preço unitário é armazenado com até dez casas decimais em `NUMERIC(19,10)`;
+o preço unitário suporta até R$ 999.999.999,00 por unidade de medida para cobrir
+quantidades mínimas de 0,01, enquanto o limite do total informado permanece R$ 9.999.999,99.
 O cálculo utiliza aritmética decimal e arredondamento monetário por registro.
 
 O servidor reconstrói o total depois da conversão. Se ele divergir do informado,
-a API responde **400** e não grava a operação. Exemplos rejeitados: três unidades
-por R$ 10, ou 500 g por R$ 8. Na edição coletiva, o mesmo teste considera todos os
-registros selecionados. Não há ajuste silencioso de centavos.
+a API responde **400** e não grava a operação. Por exemplo, 14,5 g por R$ 3,09
+é salvo com unitário aproximado de R$ 0,2131034483/g, que reconstrói o total em
+centavos. Na edição coletiva, o teste considera todos os registros selecionados;
+totais que não podem ser representados com a precisão monetária por registro
+continuam sendo recusados sem ajuste silencioso.
+
+Para bancos existentes, execute `Database/Migrations/item_valor_unitario_precision.sql`
+antes de implantar a API. A migração amplia a escala sem alterar os valores antigos.
 
 Os registros anteriores não são corrigidos automaticamente: não é possível inferir
 se um preço antigo foi digitado como total ou como preço unitário. Alterar um preço

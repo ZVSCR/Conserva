@@ -125,9 +125,8 @@ async function createReceitaRepo(payload) {
     }
 }
 
-// Fragmento SQL com o gasto de uma preparação:
-// quantidade gasta do estoque × valor unitário do item comprado
-// (ambos na unidade do item, então não há conversão de medida)
+// Reconstrói o total da linha em centavos e o distribui pela quantidade consumida,
+// evitando que a precisão finita do preço unitário altere custos fracionários.
 
 // Lista todas as receitas com quantidade de preparos e gasto total acumulado.
 // Receitas nunca preparadas aparecem com gasto 0.
@@ -140,7 +139,9 @@ async function getGastoPorReceitaRepo({ usuarioId }) {
                 r.id,
                 r.nome,
                 COUNT(DISTINCT rp.id)::int AS vezes_preparada,
-                ROUND(COALESCE(SUM(rpe.quantidade_gasta * i.valor_unitario), 0), 2)::float8 AS gasto_total
+                ROUND(COALESCE(SUM(
+                    rpe.quantidade_gasta * ROUND(i.quantidade * i.valor_unitario, 2) / i.quantidade
+                ), 0), 2)::float8 AS gasto_total
             FROM receita r
             LEFT JOIN receita_preparada rp
                 ON rp.receita_id = r.id AND rp.usuario_id = ${usuarioId}
@@ -301,7 +302,9 @@ async function getGastoReceitaRepo({ receitaId, usuarioId }) {
                 rp.id AS receita_preparada_id,
                 rp.usuario_id,
                 rp.data_preparo,
-                ROUND(COALESCE(SUM(rpe.quantidade_gasta * i.valor_unitario), 0), 2)::float8 AS gasto
+                ROUND(COALESCE(SUM(
+                    rpe.quantidade_gasta * ROUND(i.quantidade * i.valor_unitario, 2) / i.quantidade
+                ), 0), 2)::float8 AS gasto
             FROM receita_preparada rp
             LEFT JOIN receita_preparada_estoque rpe
                 ON rpe.receita_preparada_id = rp.id
@@ -466,7 +469,9 @@ async function atualizarQuantidadeIngredienteReceitaRepo(receitaId, ingredienteI
 async function listarPreparosPorUsuario(usuarioId) {
     return sql`
         SELECT rp.id, rp.receita_id, rp.data_preparo, r.nome, r.descricao, r.modo_preparo,
-               ROUND(COALESCE(SUM(rpe.quantidade_gasta * i.valor_unitario), 0), 2)::float8 AS custo
+               ROUND(COALESCE(SUM(
+                   rpe.quantidade_gasta * ROUND(i.quantidade * i.valor_unitario, 2) / i.quantidade
+               ), 0), 2)::float8 AS custo
         FROM receita_preparada rp
         JOIN receita r ON r.id = rp.receita_id
         LEFT JOIN receita_preparada_estoque rpe ON rpe.receita_preparada_id = rp.id

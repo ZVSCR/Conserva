@@ -28,7 +28,7 @@ beforeEach(() => {
         const indice = processados++;
         return {
             ocr_text: `Cupom ${indice + 1}`,
-            itens_alimenticios: [{ nome_padronizado: `Item ${indice + 1}` }]
+            itens_alimenticios: [{ nome_padronizado: `Item ${indice + 1}`, preco_total_item: 2 }]
         };
     });
 });
@@ -46,11 +46,11 @@ test('retorna ao frontend os itens padronizados de cada imagem', async () => {
 
     expect(primeiraResposta.status).toBe(200);
     expect(primeiraResposta.body).toEqual({
-        resultados: [{ texto: 'Cupom 1', itens: [], itens_alimenticios: [{ nome_padronizado: 'Item 1' }] }]
+        resultados: [{ texto: 'Cupom 1', itens: [], itens_alimenticios: [{ nome_padronizado: 'Item 1', preco_total_item: 2 }] }]
     });
     expect(segundaResposta.status).toBe(200);
     expect(segundaResposta.body).toEqual({
-        resultados: [{ texto: 'Cupom 2', itens: [], itens_alimenticios: [{ nome_padronizado: 'Item 2' }] }]
+        resultados: [{ texto: 'Cupom 2', itens: [], itens_alimenticios: [{ nome_padronizado: 'Item 2', preco_total_item: 2 }] }]
     });
     expect(processarImagemComGemini).toHaveBeenCalledTimes(2);
 });
