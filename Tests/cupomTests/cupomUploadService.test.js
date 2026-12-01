@@ -23,8 +23,8 @@ test('retorna os itens padronizados de cada imagem na ordem recebida', async () 
         mimetype: 'image/png'
     }));
     const respostas = [
-        { ocr_text: 'ARROZ 1KG', itens_alimenticios: [{ nome_padronizado: 'Arroz', quantidade: 1, medida: 'kg' }] },
-        { ocr_text: 'FEIJAO 1KG', itens_alimenticios: [{ nome_padronizado: 'Feijão', quantidade: 1, medida: 'kg' }] }
+        { ocr_text: 'ARROZ 1KG', itens_alimenticios: [{ nome_padronizado: 'Arroz', quantidade: 1, medida: 'kg', preco_total_item: 8 }] },
+        { ocr_text: 'FEIJAO 1KG', itens_alimenticios: [{ nome_padronizado: 'Feijão', quantidade: 1, medida: 'kg', preco_total_item: 6 }] }
     ];
     try {
         for (const arquivo of arquivos) await fs.writeFile(arquivo.path, 'imagem');

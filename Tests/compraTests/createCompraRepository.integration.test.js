@@ -140,6 +140,35 @@ describeWithDatabase('createCompraRepo — integração', () => {
         expect(feijao.validade_estimada).toBeNull();
     });
 
+    test('persiste o total do cupom quando o preço unitário exige mais de duas casas', async () => {
+        const compra = await createCompraRepo({
+            usuario_id: usuarioId,
+            data_compra: '2026-09-20',
+            estabelecimento: uniqueName('pastilha'),
+            valor_total: 3.09,
+            itens: [{
+                nome_item: 'Pastilha',
+                quantidade: 14.5,
+                unidade_de_medida: 'g',
+                tipo_medida: 'variavel',
+                valor_unitario: 0.2131034483,
+                validade_estimada: null
+            }]
+        });
+
+        const { rows: [item] } = await pool.query(
+            `SELECT c.valor_total, i.quantidade, i.valor_unitario,
+                    ROUND(i.quantidade * i.valor_unitario, 2) AS preco_total_item
+             FROM compra c JOIN item i ON i.compra_id = c.id
+             WHERE c.id = $1`,
+            [compra.id]
+        );
+
+        expect(Number(item.valor_unitario)).toBeCloseTo(0.2131034483, 10);
+        expect(Number(item.preco_total_item)).toBe(3.09);
+        expect(Number(item.valor_total)).toBe(3.09);
+    });
+
     test('mantém lotes separados mesmo quando os itens têm o mesmo nome', async () => {
         const compra = await createCompraRepo({
             usuario_id: usuarioId,

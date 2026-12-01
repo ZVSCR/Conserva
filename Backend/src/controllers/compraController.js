@@ -28,6 +28,7 @@ const { quantidadeRepresentavel } = require('../services/granularidadeService');
 
 const {
     valorUnitarioRepresentavel,
+    precoTotalRepresentavel,
     PrecoInvalidoError
 } = require('../services/precoService');
 
@@ -151,8 +152,12 @@ const validateCompraPayload = (body, priceField = 'preco_total_item') => {
                 `${priceField} deve ser um número maior ou igual a zero.`
             );
         }
-        if (!valorUnitarioRepresentavel(preco_total_item)) {
-            return invalidResult(`${priceField} deve ter até duas casas decimais e caber no campo do banco.`);
+        const precoRepresentavel = priceField === 'valor_unitario'
+            ? valorUnitarioRepresentavel(preco_total_item)
+            : precoTotalRepresentavel(preco_total_item);
+        if (!precoRepresentavel) {
+            const casasDecimais = priceField === 'valor_unitario' ? 'dez' : 'duas';
+            return invalidResult(`${priceField} deve ter até ${casasDecimais} casas decimais e caber no campo do banco.`);
         }
     }
 

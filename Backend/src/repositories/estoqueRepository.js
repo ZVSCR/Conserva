@@ -74,7 +74,10 @@ async function buscarValorEstoquePorUsuario(usuarioId) {
         SELECT 
             u.id, 
             u.username, 
-            COALESCE(SUM(e.quantidade_disponivel * i.valor_unitario), 0) AS valor_total_estoque
+            COALESCE(SUM(ROUND(
+                e.quantidade_disponivel * ROUND(i.quantidade * i.valor_unitario, 2) / i.quantidade,
+                2
+            )), 0) AS valor_total_estoque
         FROM users u
         LEFT JOIN estoque e ON u.id = e.usuario_id
         LEFT JOIN item i ON e.item_id = i.id
@@ -96,7 +99,10 @@ async function buscarItensEstoquePorUsuario(usuarioId) {
             i.unidade_de_medida,
             e.quantidade_disponivel,
             i.valor_unitario,
-            (e.quantidade_disponivel * i.valor_unitario) AS valor_total_item
+            ROUND(
+                e.quantidade_disponivel * ROUND(i.quantidade * i.valor_unitario, 2) / i.quantidade,
+                2
+            ) AS valor_total_item
         FROM estoque e
         JOIN item i ON i.id = e.item_id
         WHERE e.usuario_id = ${usuarioId}
@@ -117,7 +123,11 @@ async function buscarConsumo(usuarioId) {
                item.valor_unitario,
                item.tipo_medida,
                item.unidade_de_medida,
-               (item.quantidade - estoque.quantidade_disponivel) * item.valor_unitario AS valor_gasto
+               ROUND(
+                   (item.quantidade - estoque.quantidade_disponivel)
+                       * ROUND(item.quantidade * item.valor_unitario, 2) / item.quantidade,
+                   2
+               ) AS valor_gasto
         FROM estoque
         JOIN item ON estoque.item_id = item.id
         WHERE estoque.usuario_id = ${usuarioId}

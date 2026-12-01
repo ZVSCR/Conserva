@@ -8,13 +8,10 @@ import "./PanelDigitalizarCupom.css";
 import { digitalizarCupons } from "../../../services/cupom";
 import { apiFetch } from "../../../services/api";
 import { getApiErrorMessage } from "../../../services/apiErrors";
+import { limitarQuantidadeDuasCasas, prepararItensParaCompra } from "./itensCompra";
 
 const UNIDADES_MEDIDA = ["un", "kg", "g", "L", "mL"];
 const FORMATO_MOEDA = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-
-function totalDoItem(item) {
-    return Math.round(Number(item.quantidade) * Number(item.valor_unitario) * 100) / 100;
-}
 
 function dataHoje() {
     const data = new Date();
@@ -34,9 +31,9 @@ function prepararItem(item) {
     return {
         ...item,
         nome_padronizado: item.nome_padronizado ?? "",
-        quantidade: String(item.quantidade ?? ""),
+        quantidade: limitarQuantidadeDuasCasas(item.quantidade),
         medida: unidadesConhecidas[unidade] ?? "",
-        valor_unitario: String(item.valor_unitario ?? ""),
+        preco_total_item: String(item.preco_total_item ?? ""),
         validade_estimada: validade,
     };
 }
@@ -173,16 +170,7 @@ function PanelDigitalizarCupom() {
             return;
         }
 
-        const itensParaEnviar = itensDetectados.map((item) => {
-            const quantidade = Number(item.quantidade);
-            return {
-                nome_item: item.nome_padronizado.trim(),
-                quantidade,
-                unidade_de_medida: item.medida,
-                preco_total_item: totalDoItem(item),
-                ...(item.validade_estimada ? { validade_estimada: item.validade_estimada } : {}),
-            };
-        });
+        const itensParaEnviar = prepararItensParaCompra(itensDetectados);
         const itemInvalido = itensParaEnviar.some((item) =>
             !item.nome_item || item.nome_item.length > 100 ||
             !Number.isFinite(item.quantidade) || item.quantidade <= 0 ||
@@ -191,7 +179,7 @@ function PanelDigitalizarCupom() {
             !Number.isFinite(item.preco_total_item) || item.preco_total_item < 0
         );
         if (itemInvalido) {
-            setErroCompra("Revise os itens: nome, quantidade, unidade de medida e valor unitário devem ser válidos.");
+            setErroCompra("Revise os itens: nome, quantidade, unidade de medida e valor total devem ser válidos.");
             return;
         }
 
@@ -334,7 +322,11 @@ function PanelDigitalizarCupom() {
                                                     max="9999999.99"
                                                     step="0.01"
                                                     value={item.quantidade}
-                                                    onChange={(event) => alterarItem(indice, "quantidade", event.target.value)}
+                                                    onChange={(event) => alterarItem(
+                                                        indice,
+                                                        "quantidade",
+                                                        limitarQuantidadeDuasCasas(event.target.value)
+                                                    )}
                                                     required
                                                 />
                                             </label>
@@ -352,13 +344,13 @@ function PanelDigitalizarCupom() {
                                                 </select>
                                             </label>
                                             <label>
-                                                Valor unitário
+                                                Valor total do item
                                                 <input
                                                     type="number"
                                                     min="0"
                                                     step="0.01"
-                                                    value={item.valor_unitario}
-                                                    onChange={(event) => alterarItem(indice, "valor_unitario", event.target.value)}
+                                                    value={item.preco_total_item}
+                                                    onChange={(event) => alterarItem(indice, "preco_total_item", event.target.value)}
                                                     required
                                                 />
                                             </label>
@@ -371,7 +363,7 @@ function PanelDigitalizarCupom() {
                                                 />
                                             </label>
                                             <p className="digitalizar-cupom-total">
-                                                Total do item: {FORMATO_MOEDA.format(totalDoItem(item))}
+                                                Total do item: {FORMATO_MOEDA.format(Number(item.preco_total_item))}
                                             </p>
                                             {item.is_item_novo && <span className="digitalizar-cupom-item-novo">Novo ingrediente</span>}
                                         </li>

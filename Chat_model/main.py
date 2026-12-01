@@ -31,13 +31,13 @@ class ItemAlimenticio(BaseModel):
         description="Nome genérico/essencial do produto em português, SEM marca ou fabricante."
     )
     quantidade: float = Field(
-        description="Valor numérico do peso, volume ou quantidade."
+        description="Peso, volume ou quantidade total comprada na unidade indicada; para embalagens, use o conteúdo líquido multiplicado pela quantidade de embalagens."
     )
     medida: str = Field(
-        description="Unidade de medida (ex: 'g', 'kg', 'ml', 'l', 'un', 'cx')."
+        description="Unidade do peso/volume líquido quando indicado na descrição (ex: 'g', 'kg', 'ml', 'l'); use 'un' só quando não houver peso ou volume."
     )
-    valor_unitario: float = Field(
-        description="Valor unitário do produto."
+    preco_total_item: float = Field(
+        description="Valor total cobrado pela linha do cupom para a quantidade informada; prefira VL TOT e não calcule preço por grama."
     )
     is_item_novo: bool = Field(
         description="True se NÃO constar na lista de referência fornecida; False caso já exista."
@@ -74,14 +74,17 @@ Você é um sistema especialista em auditoria de compras e taxonomia de alimento
 REGRAS:
 1. Extraia EXCLUSIVAMENTE produtos alimentícios (ignore limpeza, higiene, utilidades).
 2. Remova marcas, selos e fabricantes (ex: "IOG NAT NESTLE 170G" -> "Iogurte").
-3. Separe a quantidade numérica e a unidade de medida (g, kg, ml, l, un, cx).
-4. Compare o produto padronizado com a lista de referência recebida. Se o produto não constar na lista, marque `is_item_novo = true`.
-5. Estime `validade_estimada` em formato YYYY-MM-DD com base no tipo de produto e em uma estimativa típica de armazenamento após a compra. Use a data da compra recebida como ponto inicial; use uma data futura coerente e conservadora. Retorne null quando não houver como estimar com segurança, como em itens sem embalagem ou classificação insuficiente.
+3. Retorne `quantidade` e `medida` como o peso/volume/contagem total comprado, não apenas o número da coluna QTD.
+4. Se a descrição do produto indicar conteúdo líquido e o cupom mostrar a compra em `UN`, use o conteúdo da embalagem em vez de `UN`: `1 UN ARROZ 500G` resulta em `quantidade = 500`, `medida = "g"`; `2 UN ARROZ 500G` resulta em `quantidade = 1000`, `medida = "g"`. Para `1 UN LEITE 1L`, use `quantidade = 1`, `medida = "l"`.
+5. Se o cupom vender diretamente por peso/volume (por exemplo `0,5 KG`), preserve essa quantidade e unidade. Use `un` somente quando não houver peso ou volume líquido identificável na descrição.
+6. Compare o produto padronizado com a lista de referência recebida. Se o produto não constar na lista, marque `is_item_novo = true`.
+7. Estime `validade_estimada` em formato YYYY-MM-DD com base no tipo de produto e em uma estimativa típica de armazenamento após a compra. Use a data da compra recebida como ponto inicial; use uma data futura coerente e conservadora. Retorne null quando não houver como estimar com segurança, como em itens sem embalagem ou classificação insuficiente.
+8. Em `preco_total_item`, informe o valor total cobrado pela linha para a quantidade reconhecida. Em cupons, prefira a coluna `VL TOT`; não retorne `VL UN` nem calcule preço unitário por grama ou mililitro.
 """
 
 SYSTEM_INSTRUCTION_IMAGEM = SYSTEM_INSTRUCTION + """
-6. Em `ocr_text`, transcreva todo o texto legível da imagem, inclusive cabecalhos e totais, preservando linhas, códigos, quantidades e valores.
-7. Use o conteúdo visual para identificar os itens alimentícios, sem inventar dados ilegíveis.
+9. Em `ocr_text`, transcreva todo o texto legível da imagem, inclusive cabecalhos e totais, preservando linhas, códigos, quantidades e valores.
+10. Use o conteúdo visual para identificar os itens alimentícios, sem inventar dados ilegíveis.
 """
 
 MAX_IMAGE_BYTES = 3 * 1024 * 1024

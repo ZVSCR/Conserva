@@ -115,6 +115,30 @@ describeWithDatabase('estoque — integração com PostgreSQL', () => {
         expect(restaurado.gasto).toBe(false);
     });
 
+    test('preserva total e calcula consumo proporcional para preço unitário de alta precisão', async () => {
+        const { rows: [compra] } = await client.query(
+            'INSERT INTO compra (usuario_id, valor_total) VALUES ($1, 3.09) RETURNING id',
+            [usuarioId]
+        );
+        const { rows: [item] } = await client.query(
+            `INSERT INTO item (compra_id, nome_item, quantidade, unidade_de_medida, tipo_medida, valor_unitario)
+             VALUES ($1, 'Pastilha', 14.5, 'g', 'variavel', 0.2131034483)
+             RETURNING id`,
+            [compra.id]
+        );
+        await client.query(
+            'INSERT INTO estoque (usuario_id, item_id, quantidade_disponivel) VALUES ($1, $2, 14.5)',
+            [usuarioId, item.id]
+        );
+
+        const lista = await repo.buscarItensEstoquePorUsuario(usuarioId);
+        expect(Number(lista.find(linha => linha.item_id === item.id).valor_total_item)).toBe(3.09);
+
+        await repo.atualizarQuantidade(usuarioId, item.id, 7.25);
+        const consumo = await repo.buscarConsumo(usuarioId);
+        expect(Number(consumo.find(linha => linha.item_id === item.id).valor_gasto)).toBe(1.55);
+    });
+
     test.each([[-1, 0], [5.01, 0], [1.5, 1]])(
         'a proteção SQL rejeita saldo %s para o lote %s sem alterá-lo', async (quantidade, indice) => {
             const antes = await repo.buscarDetalheEstoque(usuarioId, itens[indice]);

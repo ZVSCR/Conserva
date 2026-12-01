@@ -5,7 +5,7 @@ create table item (
     quantidade numeric(9, 2) not null,
     unidade_de_medida varchar(20) not null,
     tipo_medida varchar(10) not null,
-    valor_unitario numeric(9, 2) not null,
+    valor_unitario numeric(19, 10) not null,
     validade_estimada date,
     ingrediente_id integer references ingrediente(id),
     constraint item_quantidade_positiva check (quantidade > 0),
